@@ -1,4 +1,4 @@
-##How handle function which return multi values.
+## How handle function which return multi values.
 
 ```haxe
 import mtasa.server.*;
