@@ -85,3 +85,18 @@ class Server {
   }
 }
 ```
+And add `<export function="c" type="server"/>`
+example usage from other script if database script is `DB`
+```haxe
+class Globals{
+  public static function getQuery(query: String, ?args:Array<Dynamic>): Dynamic{
+    var r=Resource.getFromName("DB").call("c","DB","getQuery",query,args);
+    return r.arg1;
+  }
+}
+class Server {
+  public static function main() {
+    iprint(Globals.getQuery("select now()"));
+  }
+}
+```
